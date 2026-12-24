@@ -1,0 +1,100 @@
+:root{--ink:#111;--sub:#5c5c5c;--line:#dcdcdc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI","Yu Gothic UI",sans-serif;color:var(--ink);background:#fff;line-height:1.7;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{max-width:1200px;margin:auto;padding:0 48px}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%}
+/* リンクの下線は、重ねた時だけ出す */
+a{color:inherit;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{text-decoration-line:underline}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+/* 最初の画面。ストレスの言葉が次々に真っ二つに切られて落ち、片付いた所に一文と名前が現れる */
+html{overflow-x:clip}
+.fv{--m:min(6vw,76px);--fs:clamp(30px,4.06vw,52px);--lh:1.5;--u:calc(min(100vw - 96px,1104px)/1184);--pitch:calc(var(--u)*78);position:relative;margin-inline:calc(50% - 50vw);padding:var(--m) calc(50vw - 50%) min(4.4vw,56px)}
+/* 名前は一文の下に置き、一文が切られた後に現れる */
+.logo{margin-top:min(2.8vw,36px);animation:say .6s 2.5s cubic-bezier(.2,.7,.2,1) backwards}
+.logo img{width:auto;height:28px;margin-inline:auto}
+h1{font-size:var(--fs);font-weight:700;line-height:var(--lh);letter-spacing:.06em;text-align:center;white-space:nowrap;animation:say .6s 1.5s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes say{from{opacity:0;translate:0 10px}}
+/* 言葉は最初の画面の中だけに描き、下の一覧には重ねない */
+.cuts{position:absolute;z-index:-1;inset:0 max(48px,calc(50vw - 552px));overflow:clip;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
+/* 言葉は一文が現れる位置に段を組んで並べ、占める高さを一文に揃える */
+.cuts span{position:absolute;left:var(--x);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--r)*var(--pitch) + var(--j));translate:0 -50%;font-size:calc(var(--z)*var(--u)*.7);font-weight:800;line-height:1.2;white-space:nowrap;color:#c4c4c4;scale:var(--d) 1;--at:calc(.45s + var(--i)*.1s)}
+.cuts i{display:block;font-style:normal;scale:var(--d) 1}
+/* 同じ言葉を2枚重ね、斜めの切り口の上と下だけを見せる */
+.cuts i:first-child{clip-path:polygon(-20% -40%,120% -40%,120% 31.4%,-20% 68.6%);animation:cut-up .6s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
+.cuts i+i{position:absolute;inset:0;clip-path:polygon(-20% 68.6%,120% 31.4%,120% 140%,-20% 140%);animation:cut-down .6s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
+.cuts svg,.stress svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-60% 110% -60% -10%)}
+.cuts svg{animation:slash .1s var(--at) cubic-bezier(.2,.8,.2,1) forwards,slash-out .2s calc(var(--at) + .14s) forwards}
+/* 線は両端が細い刃の形にする */
+.fv path{fill:#ff4b1f}
+@keyframes slash{to{clip-path:inset(-60% -10% -60% -10%)}}
+@keyframes slash-out{to{opacity:0}}
+@keyframes cut-up{18%{translate:-.1em -.12em;rotate:-3deg;opacity:1}to{translate:-.5em 2.2em;rotate:-16deg;opacity:0}}
+@keyframes cut-down{18%{translate:.1em .12em;rotate:2deg;opacity:1}to{translate:.5em 2.8em;rotate:14deg;opacity:0}}
+/* 一文の「ストレス」は言葉と同じ見た目にし、最後に同じ線で切る。線は消さずに地の色へ変え、線の形の切れ目を残す */
+.stress{position:relative;display:inline-block;color:#c4c4c4;font-weight:800}
+.stress svg{animation:slash .13s 2.25s cubic-bezier(.2,.8,.2,1) forwards}
+.stress path{animation:gap .3s 2.6s forwards}
+@keyframes gap{to{fill:#fff}}
+.fix{color:#ff4b1f}
+/* 解消するストレスは取り消し線で消す */
+s{color:#666;text-decoration:line-through;text-decoration-thickness:1px}
+
+/* アイコンの一覧。押すと各ツールの欄へ移る */
+.index{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;padding:32px 0 88px}
+.index a{display:block;font-size:13px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none}
+.index a:hover{text-decoration:underline}
+/* 絵の大きさは画像の中で揃えてあり、枠はどれも同じ大きさにする */
+.tool h3 img{flex:none;width:52px;height:52px;border-radius:12px;background:#f4f4f4}
+.index img{width:96px;height:auto;aspect-ratio:1;margin:0 auto 12px;border-radius:22px;background:#f4f4f4}
+
+/* ツールごとに枠で囲み、同じ段の枠は高さを揃える */
+.tool{scroll-margin-top:24px;display:flex;flex-direction:column;height:100%;border:1px solid #bdbdbd}
+.body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
+.links{margin-top:auto}
+.tool h3{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.3;letter-spacing:-.015em}
+.was{margin-top:10px;font-size:15px}
+.tool .what{min-height:3.4em;margin:2px 0 14px;font-size:16px;word-break:auto-phrase;text-wrap:pretty}
+.links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;font-weight:600}
+.shot{overflow:hidden;border-bottom:1px solid var(--line)}
+.shot img{width:100%;height:100%}
+
+/* 1つだけの分類は横に3つ並べ、どのツールも同じ大きさにする */
+.row,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.row .group{display:flex;flex-direction:column}
+.row .tiles{display:block;flex:1}
+.group{padding:26px 0 80px;border-top:1px solid var(--ink)}
+.group>h2{margin-bottom:28px;font-size:20px}
+.shot{aspect-ratio:16/10}
+.shot img{object-fit:cover}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:28px 0 48px;border-top:1px solid var(--ink);color:var(--sub);font-size:14px}
+footer nav{display:flex;gap:20px}
+footer nav span{margin-right:-14px}
+footer a{font-weight:600;color:var(--ink)}
+
+/* 中間の幅では、枠を2列にする */
+@media(max-width:1040px){
+.index{gap:16px 12px}
+.row,.tiles{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:800px){
+body{padding:0 22px}
+.fv{--m:15vw;--fs:clamp(19px,5.8vw,36px);--lh:1.6;--pitch:7.6vw;padding-bottom:10vw}
+.logo{margin-top:6vw}
+.cuts{inset:0 22px}
+.cuts span{left:var(--mx);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--mr)*var(--pitch) + var(--mj));font-size:calc(var(--z)*100vw/1250)}
+.logo img{height:25px}
+h1{letter-spacing:.03em}
+.index{grid-template-columns:repeat(4,1fr);gap:26px 12px;padding:26px 0 52px}
+.index a{font-size:12px;overflow-wrap:anywhere}
+.index img{width:72px;height:auto;margin-bottom:8px;border-radius:17px}
+.row,.tiles{grid-template-columns:1fr}
+.row{gap:0}
+.tiles{gap:28px}
+.group{padding:22px 0 56px}
+.group>h2{margin-bottom:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuts{display:none}h1,.logo{animation:none}.stress svg{clip-path:none;animation:none}.stress path{fill:#fff;animation:none}}
+@media(max-width:360px){.lead{font-size:14px}.index a{font-size:11px;letter-spacing:-.02em}}
