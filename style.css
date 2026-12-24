@@ -20,7 +20,9 @@ h1{font-size:var(--fs);font-weight:700;line-height:var(--lh);letter-spacing:.06e
 /* 言葉は最初の画面の中だけに描き、下の一覧には重ねない */
 .cuts{position:absolute;z-index:-1;inset:0 max(48px,calc(50vw - 552px));overflow:clip;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
 /* 言葉は一文が現れる位置に段を組んで並べ、占める高さを一文に揃える */
-.cuts span{position:absolute;left:var(--x);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--r)*var(--pitch) + var(--j));translate:0 -50%;font-size:calc(var(--z)*var(--u)*.7);font-weight:800;line-height:1.2;white-space:nowrap;color:#c4c4c4;scale:var(--d) 1;--at:calc(.45s + var(--i)*.1s)}
+.cuts span{position:absolute;left:var(--x);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--r)*var(--pitch) + var(--j));translate:0 -50%;font-size:calc(var(--z)*var(--u)*.7);font-weight:800;line-height:1.2;white-space:nowrap;color:#c4c4c4;scale:var(--d) 1;--at:calc(.4s + var(--i)*.1s);animation:rise .35s calc(var(--i)*.1s) cubic-bezier(.2,.7,.2,1) backwards}
+/* 言葉は1つずつふわっと現れ、現れた順に切られる */
+@keyframes rise{from{opacity:0;translate:0 calc(-50% + 8px)}}
 .cuts i{display:block;font-style:normal;scale:var(--d) 1}
 /* 同じ言葉を2枚重ね、斜めの切り口の上と下だけを見せる */
 .cuts i:first-child{clip-path:polygon(-20% -40%,120% -40%,120% 31.4%,-20% 68.6%);animation:cut-up .6s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
@@ -81,10 +83,10 @@ footer a{font-weight:600;color:var(--ink)}
 }
 @media(max-width:800px){
 body{padding:0 22px}
-.fv{--m:15vw;--fs:clamp(19px,5.8vw,36px);--lh:1.6;--pitch:7.6vw;padding-bottom:10vw}
+.fv{--m:15vw;--fs:clamp(19px,5.8vw,36px);--lh:1.6;--pitch:6vw;padding-bottom:10vw}
 .logo{margin-top:6vw}
 .cuts{inset:0 22px}
-.cuts span{left:var(--mx);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--mr)*var(--pitch) + var(--mj));font-size:calc(var(--z)*100vw/1250)}
+.cuts span{left:var(--mx);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--mr)*var(--pitch) + var(--mj));font-size:calc(var(--z)*100vw/1250);scale:calc(var(--d)*.7) .7}
 .logo img{height:25px}
 h1{letter-spacing:.03em}
 .index{grid-template-columns:repeat(4,1fr);gap:26px 12px;padding:26px 0 52px}
