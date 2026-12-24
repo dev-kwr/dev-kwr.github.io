@@ -59,7 +59,17 @@ s{color:#666;text-decoration:line-through;text-decoration-thickness:1px}
 .tool h3{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.3;letter-spacing:-.015em}
 .was{margin-top:10px;font-size:15px}
 .tool .what{min-height:3.4em;margin:2px 0 14px;font-size:16px;word-break:auto-phrase;text-wrap:pretty}
-.links{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:600}
+/* 枠の全体が1つ目のリンクになる。2つ目のリンクはその上に重ねて、別に押せるようにする */
+.tool{position:relative}
+.links a{position:relative;z-index:1}
+.links a:first-child{position:static}
+.links a:first-child::before{content:"";position:absolute;inset:-1px;z-index:0}
+.links a:first-child:focus-visible{outline:none}
+.links a:first-child:focus-visible::before{outline:2px solid var(--ink);outline-offset:2px}
+/* 外へ出るリンクには矢印を付ける */
+.links a::after,footer a::after{content:"";display:inline-block;width:.66em;height:.66em;margin-left:.25em;background:#ff4b1f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(hover:hover){.tool{transition:border-color .15s}.tool:hover{border-color:var(--ink)}.tool:hover .links a:first-child:not(:has(~a:hover)){text-decoration-line:underline}}
 .shot{overflow:hidden;border-bottom:1px solid var(--line)}
 .shot img{width:100%;height:100%}
 
