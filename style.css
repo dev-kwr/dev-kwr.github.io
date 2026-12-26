@@ -1,4 +1,4 @@
-:root{--ink:#111;--sub:#5c5c5c;--line:#dcdcdc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI","Yu Gothic UI",sans-serif;color:var(--ink);background:#fff;line-height:1.7;color-scheme:light}
+:root{--accent:#ee6640;--ink:#111;--sub:#5c5c5c;--line:#dcdcdc;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Segoe UI","Yu Gothic UI",sans-serif;color:var(--ink);background:#fff;line-height:1.7;color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{max-width:1200px;margin:auto;padding:0 48px}
@@ -9,96 +9,113 @@ img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none;text-underline-offset:5px;text-decoration-thickness:1px}
 a:hover{text-decoration-line:underline}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-/* 最初の画面。ストレスの言葉が次々に真っ二つに切られて落ち、片付いた所に一文と名前が現れる */
+
+.brand{height:94px;display:flex;align-items:center;justify-content:center}
+.logo{display:flex;align-items:center;gap:5px}
+.logo svg{fill:var(--accent)}
+.logo img{width:auto;height:23px;opacity:.76}
+.slice{transform-box:fill-box;transform-origin:center;animation:join .28s cubic-bezier(.2,.7,.3,1) calc(var(--n)*.17s) backwards}
+@keyframes join{from{transform:scale(0)}}
+
+/* 言葉を順に切り、最後に見出しの斜線を残す */
 html{overflow-x:clip}
-.fv{--m:min(6vw,76px);--fs:clamp(30px,4.06vw,52px);--lh:1.5;--u:calc(min(100vw - 96px,1104px)/1184);--pitch:calc(var(--u)*78);position:relative;margin-inline:calc(50% - 50vw);padding:var(--m) calc(50vw - 50%) min(4.4vw,56px)}
-/* 名前は一文の下に置き、一文が切られた後に現れる */
-.logo{margin-top:min(2.8vw,36px);animation:say .6s 2.5s cubic-bezier(.2,.7,.2,1) backwards}
-.logo img{width:auto;height:28px;margin-inline:auto}
-h1{font-size:var(--fs);font-weight:700;line-height:var(--lh);letter-spacing:.06em;text-align:center;white-space:nowrap;animation:say .6s 1.5s cubic-bezier(.2,.7,.2,1) backwards}
+.fv{--m:calc(clamp(64px,6.2vw,96px) - 33px);--fs:min(4.95vw,64px);--lh:1.5;--u:calc(min(100vw - 96px,1104px)/1184);--pitch:calc(var(--u)*78);position:relative;margin-inline:calc(50% - 50vw);padding:var(--m) calc(50vw - 50%) 0}
+h1{font-size:var(--fs);font-weight:700;line-height:var(--lh);letter-spacing:.01em;font-feature-settings:"palt";text-align:center;white-space:nowrap;animation:say .52s 1.08s cubic-bezier(.2,.7,.2,1) backwards}
 @keyframes say{from{opacity:0;translate:0 10px}}
 /* 言葉は最初の画面の中だけに描き、下の一覧には重ねない */
 .cuts{position:absolute;z-index:-1;inset:0 max(48px,calc(50vw - 552px));overflow:clip;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent)}
 /* 言葉は一文が現れる位置に段を組んで並べ、占める高さを一文に揃える */
-.cuts span{position:absolute;left:var(--x);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--r)*var(--pitch) + var(--j));translate:0 -50%;font-size:calc(var(--z)*var(--u)*.7);font-weight:800;line-height:1.2;white-space:nowrap;color:#c4c4c4;scale:var(--d) 1;--at:calc(.4s + var(--i)*.1s);animation:rise .35s calc(var(--i)*.1s) cubic-bezier(.2,.7,.2,1) backwards}
+.cuts span{position:absolute;left:var(--x);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--r)*var(--pitch) + var(--j));translate:0 -50%;font-size:calc(var(--z)*var(--u)*.7);font-weight:800;line-height:1.2;white-space:nowrap;color:#c4c4c4;scale:var(--d) 1;--at:calc(.36s + var(--i)*.069s);animation:rise .35s calc(var(--i)*.052s) cubic-bezier(.2,.7,.2,1) backwards}
 /* 言葉は1つずつふわっと現れ、現れた順に切られる */
 @keyframes rise{from{opacity:0;translate:0 calc(-50% + 8px)}}
 .cuts i{display:block;font-style:normal;scale:var(--d) 1}
 /* 同じ言葉を2枚重ね、斜めの切り口の上と下だけを見せる */
-.cuts i:first-child{clip-path:polygon(-20% -40%,120% -40%,120% 31.4%,-20% 68.6%);animation:cut-up .6s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
-.cuts i+i{position:absolute;inset:0;clip-path:polygon(-20% 68.6%,120% 31.4%,120% 140%,-20% 140%);animation:cut-down .6s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
+.cuts i:first-child{clip-path:polygon(-20% -40%,120% -40%,120% 31.4%,-20% 68.6%);animation:cut-up .46s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
+.cuts i+i{position:absolute;inset:0;clip-path:polygon(-20% 68.6%,120% 31.4%,120% 140%,-20% 140%);animation:cut-down .46s calc(var(--at) + .07s) cubic-bezier(.3,0,.8,.4) forwards}
 .cuts svg,.stress svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;clip-path:inset(-60% 110% -60% -10%)}
 .cuts svg{animation:slash .1s var(--at) cubic-bezier(.2,.8,.2,1) forwards,slash-out .2s calc(var(--at) + .14s) forwards}
 /* 線は両端が細い刃の形にする */
-.fv path{fill:#ff4b1f}
+.fv path{fill:var(--accent)}
 @keyframes slash{to{clip-path:inset(-60% -10% -60% -10%)}}
 @keyframes slash-out{to{opacity:0}}
 @keyframes cut-up{18%{translate:-.1em -.12em;rotate:-3deg;opacity:1}to{translate:-.5em 2.2em;rotate:-16deg;opacity:0}}
 @keyframes cut-down{18%{translate:.1em .12em;rotate:2deg;opacity:1}to{translate:.5em 2.8em;rotate:14deg;opacity:0}}
-/* 一文の「ストレス」は言葉と同じ見た目にし、最後に同じ線で切る。線は消さずに地の色へ変え、線の形の切れ目を残す */
-.stress{position:relative;display:inline-block;color:#c4c4c4;font-weight:800}
-.stress svg{animation:slash .13s 2.25s cubic-bezier(.2,.8,.2,1) forwards}
-.stress path{animation:gap .3s 2.6s forwards}
-@keyframes gap{to{fill:#fff}}
-.fix{color:#ff4b1f}
-/* 解消するストレスは取り消し線で消す */
-s{color:#666;text-decoration:line-through;text-decoration-thickness:1px}
+.stress{position:relative;display:inline-block;color:#aaa;margin-inline:.07em;font-weight:800}
+.stress svg{animation:slash .2s 1.56s cubic-bezier(.2,.8,.2,1) forwards}
 
-/* アイコンの一覧。押すと各ツールの欄へ移る */
-.index{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;padding:32px 0 88px}
-.index a{display:block;font-size:13px;font-weight:600;line-height:1.4;text-align:center;text-decoration:none}
-.index a:hover{text-decoration:underline}
-/* 絵の大きさは画像の中で揃えてあり、枠はどれも同じ大きさにする */
-.tool h3 img{flex:none;width:52px;height:52px;border-radius:12px;background:#f4f4f4}
-.index img{width:96px;height:auto;aspect-ratio:1;margin:0 auto 12px;border-radius:22px;background:#f4f4f4}
+.fix{display:inline-block;color:var(--accent);animation:release .48s 1.71s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes release{from{color:#111;translate:-.06em 0}55%{translate:.04em 0}}
 
-/* ツールごとに枠で囲み、同じ段の枠は高さを揃える */
-.tool{scroll-margin-top:24px;display:flex;flex-direction:column;height:100%;border:1px solid #bdbdbd}
-.body{display:flex;flex-direction:column;flex:1;padding:20px 22px 24px}
-.links{margin-top:auto}
-.tool h3{display:flex;align-items:center;gap:12px;font-size:22px;line-height:1.3;letter-spacing:-.015em}
-.was{margin-top:10px;font-size:15px}
-.tool .what{min-height:3.4em;margin:2px 0 14px;font-size:16px;word-break:auto-phrase;text-wrap:pretty}
-.links{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;font-weight:600}
-/* 外へ出るリンクには矢印を付ける */
-.links a::after,footer a::after{content:"";display:inline-block;width:.66em;height:.66em;margin-left:.25em;background:#ff4b1f;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
-.shot{overflow:hidden;border-bottom:1px solid var(--line)}
-.shot img{width:100%;height:100%}
+.index{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;padding:76px 0 112px}
+.index a{display:block;font-size:13px;font-weight:500;line-height:1.38;letter-spacing:-.01em;text-align:center;text-decoration:none;text-wrap:balance}
+.index img{width:min(6.4vw,76px);aspect-ratio:1;margin:0 auto 16px;border-radius:23%;background:#f4f4f4;transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.index a:is(:hover,:focus-visible) img{transform:translateY(-5px)}
 
-/* 1つだけの分類は横に3つ並べ、どのツールも同じ大きさにする */
-.row,.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.row,.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:76px 40px}
 .row .group{display:flex;flex-direction:column}
 .row .tiles{display:block;flex:1}
-.group{padding:26px 0 80px;border-top:1px solid var(--ink)}
-.group>h2{margin-bottom:28px;font-size:20px}
-.shot{aspect-ratio:16/10}
-.shot img{object-fit:cover}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:28px 0 48px;border-top:1px solid var(--ink);color:var(--sub);font-size:14px}
+.group{padding:24px 0 96px;border-top:1px solid #d6d6d6}
+.group>h2{margin-bottom:30px;font-size:17px;font-weight:600;letter-spacing:.01em}
+.tool{scroll-margin-top:24px;display:flex;flex-direction:column;height:100%}
+.shot{overflow:hidden;aspect-ratio:16/10;border-radius:12px;background:#fafafa;position:relative}
+.shot:after{content:"";position:absolute;inset:0;border-radius:inherit;border:1px solid #0000000d;pointer-events:none}
+.shot img{width:100%;height:100%;object-fit:cover}
+.body{display:flex;flex-direction:column;flex:1;padding-top:24px}
+.tool h3{display:flex;align-items:center;gap:12px;font-size:21px;line-height:1.3;letter-spacing:-.015em}
+.tool h3 img{flex:none;width:38px;height:38px;border-radius:9px;background:#f4f4f4}
+.tool:target h3 img{animation:land .62s .42s ease-out}
+@keyframes land{40%{transform:scale(1.13)}}
+.was{margin-top:18px;font-size:14px}
+@property --sweep{syntax:"<percentage>";inherits:false;initial-value:0%}
+.was s{position:relative;display:inline-block;text-decoration:none;color:#757575;white-space:nowrap;font-size:min(14px,4vw)}
+.was s:after{content:"";position:absolute;inset:0 -2px;clip-path:polygon(0 69%,50% 46%,100% 31%,50% 54%);background:linear-gradient(to right,var(--accent) var(--sweep),#878787 var(--sweep));transition:--sweep .36s cubic-bezier(.3,.1,.25,1)}
+.tool:is(:hover,:focus-within) .was s:after{--sweep:100%}
+
+.tool .what{min-height:3.4em;margin:6px 0 20px;line-height:1.65;word-break:auto-phrase;text-wrap:balance}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:600}
+.links a:after{transition:transform .2s}
+.links a:hover:after{transform:translateX(3px)}
+.links a::after,footer a::after{content:"";display:inline-block;width:.66em;height:.66em;margin-left:.25em;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4 1.5 8.5 6 4 10.5' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:26px 0 36px;border-top:1px solid #d6d6d6;color:var(--sub);font-size:14px}
 footer nav{display:flex;gap:20px}
 footer nav span{margin-right:-14px}
 footer a{font-weight:600;color:var(--ink)}
 
-/* 中間の幅では、枠を2列にする */
-@media(max-width:1040px){
-.index{gap:16px 12px}
-.row,.tiles{grid-template-columns:repeat(2,1fr)}
+@media(min-width:801px) and (max-width:1060px){
+ body{padding-inline:28px}
+ .row,.tiles{column-gap:24px}
+ .tool h3{font-size:17px;min-height:44px;gap:7px}
+ .tool h3 img{width:30px;height:30px}
+ .tool .what{font-size:15px}
+ .was s{font-size:13px}
+ .index{grid-template-columns:repeat(4,1fr);gap:30px;padding:56px 0 80px}
+ .index a{font-size:11px;overflow-wrap:anywhere}
 }
 @media(max-width:800px){
-body{padding:0 22px}
-.fv{--m:15vw;--fs:clamp(19px,5.8vw,36px);--lh:1.6;--pitch:6vw;padding-bottom:10vw}
-.logo{margin-top:6vw}
+ body{padding:0 22px}
+ .brand{height:68px}
+ .logo{gap:4px}
+ .logo svg{width:18px;height:18px}
+ .logo img{height:19px}
+ .fv{--m:calc(14vw - 25px);--fs:min(6.12vw,38px);--lh:1.6;--pitch:6vw}
 .cuts{inset:0 22px}
 .cuts span{left:var(--mx);top:calc(var(--m) + var(--fs)*var(--lh)/2 + var(--mr)*var(--pitch) + var(--mj));font-size:calc(var(--z)*100vw/1250);scale:calc(var(--d)*.7) .7}
-.logo img{height:25px}
-h1{letter-spacing:.03em}
-.index{grid-template-columns:repeat(4,1fr);gap:26px 12px;padding:26px 0 52px}
-.index a{font-size:12px;overflow-wrap:anywhere}
-.index img{width:72px;height:auto;margin-bottom:8px;border-radius:17px}
-.row,.tiles{grid-template-columns:1fr}
-.row{gap:0}
-.tiles{gap:28px}
-.group{padding:22px 0 56px}
-.group>h2{margin-bottom:22px}
+
+ .index{grid-template-columns:repeat(4,1fr);padding:46px 0 68px;gap:28px 10px}
+ .index a{font-size:clamp(10px,2.8vw,13px);overflow-wrap:anywhere}
+ .index img{width:min(16vw,72px);margin-bottom:10px}
+ .row,.tiles{grid-template-columns:1fr;gap:56px}
+ .row{gap:0}
+ .group{padding:20px 0 60px}
+ .group>h2{margin-bottom:22px}
+ .body{padding-top:18px}
+ .was{margin-top:12px}
+ .tool .what{min-height:0;margin:4px 0 15px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cuts{display:none}h1,.logo{animation:none}.stress svg{clip-path:none;animation:none}.stress path{fill:#fff;animation:none}}
-@media(max-width:360px){.lead{font-size:14px}.index a{font-size:11px;letter-spacing:-.02em}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .cuts{display:none}
+ h1,.slice,.fix,.stress svg,.tool:target h3 img{animation:none}
+ .stress svg{clip-path:none}
+ .links a:after,.index img,.was s:after{transition:none}
+}
